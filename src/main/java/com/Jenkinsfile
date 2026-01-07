@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'jdk11'
+    }
+
+    stages {
+        stage('Clone') {
+            steps {
+                echo 'Repository cloned by Jenkins'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh '''
+                javac src/main/java/com/example/HelloDevOps.java
+                java -cp src/main/java com.example.HelloDevOps
+                '''
+            }
+        }
+    }
+}
